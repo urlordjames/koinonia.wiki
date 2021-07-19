@@ -15,7 +15,7 @@ It should be noted that plugins don't have access to all standard Lua functions 
 | Function Name | Description |
 | --- | --- |
 | `print(msg)` | wrapper around `std::cout << msg << std::endl` |
-| `get_id()` | returns gets your plugin's id as an integer |
+| `get_id()` | returns your plugin's id as an integer |
 | `send_module(uuid, script)` | sends `script` to the participant specified with `uuid` which is then executed as JavaScript |
 | `send_msg(uuid, msg)` | sends a WebSocket to the participant specified with `uuid` that contains your plugin's id and `msg` |
 
