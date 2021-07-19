@@ -11,6 +11,9 @@ It should be noted that plugins don't have access to all standard Lua functions 
 | `on_leave(uuid)` | called when the WebSocket is closed (page close/reload) |
 | `on_msg(uuid, msg)` | called when a WebSocket is sent to the server where `type` is `plugin` AND `id` is your plugin's id |
 
+### pitfall warning: Callback Scope
+Koinonia looks for these functions in the global scope, **if you declare them as local koinonia will silently fail**.  You have been warned!
+
 # Provided Functions
 | Function Name | Description |
 | --- | --- |
