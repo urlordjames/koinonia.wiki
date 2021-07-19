@@ -1,1 +1,3 @@
-hello world, welcome to the koinonia wiki
+welcome to the koinonia wiki
+
+- [plugin system](Plugin-System)
