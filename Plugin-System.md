@@ -1,1 +1,1 @@
-something something blah blah
+When build with `USE_LUA_PLUGINS` (enabled by default), koinonia will load all files in `./plugins` as Lua plugins.
