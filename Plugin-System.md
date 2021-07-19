@@ -7,12 +7,21 @@ It should be noted that plugins don't have access to all standard Lua functions 
 # Callback Functions
 | Function Name | Callback Condition |
 | --- | --- |
-| on_join | called when the WebSocket is created (page load/reload) |
-| on_leave | called when the WebSocket is closed (page close/reload) |
-| on_msg | called when a WebSocket is sent to the server where `type` is `plugin` AND `id` is your plugin's id |
+| `on_join(uuid)` | called when the WebSocket is created (page load/reload) |
+| `on_leave(uuid)` | called when the WebSocket is closed (page close/reload) |
+| `on_msg(uuid, msg)` | called when a WebSocket is sent to the server where `type` is `plugin` AND `id` is your plugin's id |
+
+# Provided Functions
+| Function Name | Description |
+| --- | --- |
+| `print(msg)` | wrapper around `std::cout << msg << std::endl` |
+| `get_id()` | returns gets your plugin's id as an integer |
+| `send_module(uuid, script)` | sends `script` to the participant specified with `uuid` which is then executed as JavaScript |
+| `send_msg(uuid, msg)` | sends a WebSocket to the participant specified with `uuid` that contains your plugin's id and `msg` |
 
 # Minimal Example
 ```lua
+-- print a participant's uuid when they join
 function on_join(uuid)
   print(uuid)
 end
